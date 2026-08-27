@@ -3,7 +3,6 @@
 import allure
 from pages.main_page import MainPage
 from pages.order_feed_page import OrderFeedPage
-from constants import MAIN_URL, ORDER_FEED_URL
 
 
 @allure.feature("Основная функциональность")
