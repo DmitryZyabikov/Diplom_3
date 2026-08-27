@@ -1,0 +1,5 @@
+BASE_URL = "https://stellarburgers.education-services.ru"
+MAIN_URL = BASE_URL + "/"
+LOGIN_URL = BASE_URL + "/login"
+REGISTER_URL = BASE_URL + "/register"
+ORDER_FEED_URL = BASE_URL + "/feed"
