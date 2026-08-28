@@ -63,37 +63,10 @@ class MainPage(BasePage):
 
     @allure.step("Добавить ингредиент в заказ")
     def add_ingredient_to_order(self):
-        from selenium.webdriver.common.by import By
-
-        ingredient = self.find_elements(MainPageLocators.INGREDIENT_ITEM)[0]
-        order_area = self.find_element(
-            (By.XPATH, "//section[contains(@class, 'BurgerConstructor_basket')]"))
-
-        self.driver.execute_script(
-            "arguments[0].scrollIntoView(true);", ingredient
+        self.drag_and_drop(
+            MainPageLocators.FIRST_INGREDIENT,
+            MainPageLocators.ORDER_AREA
         )
-
-        self.driver.execute_script("""
-            var source = arguments[0];
-            var target = arguments[1];
-
-            function fireEvent(element, eventName, dataTransfer) {
-                var event = new DragEvent(eventName, {
-                    bubbles: true,
-                    cancelable: true,
-                    dataTransfer: dataTransfer
-                });
-                element.dispatchEvent(event);
-            }
-
-            var dt = new DataTransfer();
-            fireEvent(source, 'dragstart', dt);
-            fireEvent(target, 'dragenter', dt);
-            fireEvent(target, 'dragover', dt);
-            fireEvent(target, 'drop', dt);
-            fireEvent(source, 'dragend', dt);
-        """, ingredient, order_area)
-
         return self
 
     @allure.step("Кликнуть по кнопке «Оформить заказ»")

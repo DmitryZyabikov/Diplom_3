@@ -64,3 +64,40 @@ class BasePage:
     @allure.step("Получить текущий URL")
     def get_current_url(self):
         return self.driver.current_url
+
+    @allure.step("Перетащить элемент {source} на элемент {target}")
+    def drag_and_drop(self, source_locator, target_locator):
+        source = self.find_element(source_locator)
+        target = self.find_element(target_locator)
+
+        self.driver.execute_script("arguments[0].scrollIntoView(true);", source)
+
+        self.driver.execute_script("""
+            var source = arguments[0];
+            var target = arguments[1];
+
+            function fireEvent(element, eventName, dataTransfer) {
+                var event = new DragEvent(eventName, {
+                    bubbles: true,
+                    cancelable: true,
+                    dataTransfer: dataTransfer
+                });
+                element.dispatchEvent(event);
+            }
+
+            var dt = new DataTransfer();
+            fireEvent(source, 'dragstart', dt);
+            fireEvent(target, 'dragenter', dt);
+            fireEvent(target, 'dragover', dt);
+            fireEvent(target, 'drop', dt);
+            fireEvent(source, 'dragend', dt);
+        """, source, target)
+
+    @allure.step("Дождаться выполнения условия для текста в элементе {locator}")
+    def wait_for_text_condition(self, locator, text, timeout=30):
+        def condition(driver):
+            element = driver.find_element(*locator)
+            return text in element.text
+
+        wait = WebDriverWait(self.driver, timeout)
+        return wait.until(condition)

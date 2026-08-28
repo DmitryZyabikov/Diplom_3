@@ -1,7 +1,6 @@
 """Класс страницы ленты заказов."""
 
 import allure
-from selenium.webdriver.support.ui import WebDriverWait
 from pages.base_page import BasePage
 from locators.order_feed_locators import OrderFeedLocators
 from constants import ORDER_FEED_URL
@@ -32,11 +31,10 @@ class OrderFeedPage(BasePage):
 
     @allure.step("Дождаться появления номера заказа в разделе «В работе»")
     def wait_for_order_in_progress(self, order_number, timeout=30):
-        wait = WebDriverWait(self.driver, timeout)
-        wait.until(
-            lambda d: str(order_number) in self.get_text(
-                OrderFeedLocators.IN_PROGRESS_SECTION
-            )
+        self.wait_for_text_condition(
+            OrderFeedLocators.IN_PROGRESS_SECTION,
+            str(order_number),
+            timeout=timeout
         )
         return self
 

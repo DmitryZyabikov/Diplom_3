@@ -25,3 +25,6 @@ class MainPageLocators:
     FILLINGS_TAB = (By.XPATH, "//span[text()='Начинки']/..")
 
     ACTIVE_TAB = (By.XPATH, "//div[contains(@class, 'tab_tab_type_current')]")
+
+    FIRST_INGREDIENT = (By.XPATH, "(//a[contains(@class, 'BurgerIngredient_ingredient')])[1]")
+    ORDER_AREA = (By.XPATH, "//section[contains(@class, 'BurgerConstructor_basket')]")
